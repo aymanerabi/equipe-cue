@@ -25,7 +25,7 @@
       {% for c in nav_categories|slice:":4" %}<a href="{% url 'product_list' %}?categorie={{ c.slug }}">{{ c.name }}</a>{% endfor %}
     </nav>
     <div class="header-actions">
-      <button class="icon-btn" id="searchBtn" aria-label="Rechercher">
+      <button class="icon-btn" id="searchToggle" aria-label="Rechercher" aria-controls="search" aria-expanded="false">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
       <a href="{% url 'cart_detail' %}" class="icon-btn cart-btn" aria-label="Panier">
@@ -42,9 +42,7 @@
     </div>
   </header>
 
-  <form class="searchbar" id="searchBar" action="{% url 'product_list' %}">
-    <input class="input" name="q" placeholder="Rechercher une canne, un étui…" value="{{ q|default:'' }}">
-  </form>
+  {% include "partials/search.html" %}
 
   <div class="overlay" id="overlay"></div>
   <aside class="drawer" id="drawer">
@@ -95,14 +93,12 @@
   </footer>
 
   <script>
+    const setHH = () => document.documentElement.style.setProperty('--hh', document.querySelector('.header').offsetHeight + 'px');
+    setHH(); addEventListener('resize', setHH);
     const d = document.getElementById('drawer'), o = document.getElementById('overlay');
     const toggle = (s) => { d.classList.toggle('open', s); o.classList.toggle('open', s); };
     document.getElementById('menuBtn').onclick = () => toggle(true);
     o.onclick = () => toggle(false);
-    document.getElementById('searchBtn').onclick = () => {
-      const b = document.getElementById('searchBar'); b.classList.toggle('open');
-      if (b.classList.contains('open')) b.querySelector('input').focus();
-    };
     setTimeout(() => document.querySelectorAll('.msg').forEach(m => m.classList.add('hide')), 4000);
   </script>
   {% block scripts %}{% endblock %}

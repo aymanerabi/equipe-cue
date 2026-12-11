@@ -84,9 +84,11 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument("--admin-user", default="admin")
         parser.add_argument("--admin-pass", default="admin12345")
+        parser.add_argument("--sans-admin", action="store_true",
+                            help="Ne crée pas le compte admin de démo (production).")
 
     def handle(self, *args, **o):
-        if not User.objects.filter(username=o["admin_user"]).exists():
+        if not o["sans_admin"] and not User.objects.filter(username=o["admin_user"]).exists():
             User.objects.create_superuser(o["admin_user"], "admin@equipecue.ma", o["admin_pass"])
             self.stdout.write(self.style.SUCCESS(f"Admin créé : {o['admin_user']} / {o['admin_pass']}"))
 

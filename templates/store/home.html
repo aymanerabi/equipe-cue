@@ -2,7 +2,11 @@
 {% load static %}
 {% block content %}
 <section class="hero">
-  <div class="hero-bg hero-photo" style="--hero:url('{% static 'img/home/canne-valise-cuir.jpg' %}')"></div>
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata"
+         poster="{% static 'video/hero-poster.jpg' %}" aria-hidden="true">
+    <source src="{% static 'video/hero.mp4' %}" type="video/mp4">
+  </video>
+  <div class="hero-shade"></div>
   <div class="hero-inner">
     <h1 class="hero-title">ÉQUIPE CUE</h1>
     <p class="hero-sub">L'équipement de billard des vrais joueurs</p>
@@ -11,15 +15,6 @@
   <div class="marquee"><div class="marquee-track">
     {% for i in "123456" %}<span>JOUEZ AU NIVEAU SUPÉRIEUR •</span>{% endfor %}
   </div></div>
-</section>
-
-<section class="section container">
-  <h2 class="section-title">Votre jeu</h2>
-  <div class="games-grid">
-    {% for v, l in games %}
-    <a class="game-tile game-{{ v }}" href="{% url 'product_list' %}?jeu={{ v }}"><span>{{ l }}</span></a>
-    {% endfor %}
-  </div>
 </section>
 
 <section class="section container">
@@ -38,7 +33,7 @@
 
 <section class="section">
   <h2 class="section-title">Cannes à la une</h2>
-  <div class="carousel cue-carousel">
+  <div class="carousel cue-carousel" data-auto="35">
     {% for img, label in cue_photos %}
     <a class="cue-card" href="{% url 'product_list' %}?categorie=cannes">
       <img src="{% static img %}" alt="{{ label }}" loading="lazy">
@@ -64,7 +59,7 @@
 <section class="section">
   <h2 class="section-title">Nos produits</h2>
   {% if featured %}
-  <div class="carousel">
+  <div class="carousel" data-auto="40">
     {% for p in featured %}{% include "partials/product_card.html" %}{% endfor %}
   </div>
   <div class="center"><a href="{% url 'product_list' %}" class="btn btn-outline">Voir tout</a></div>
@@ -76,7 +71,7 @@
 {% if categories %}
 <section class="section">
   <h2 class="section-title">Nos catégories</h2>
-  <div class="carousel cat-carousel">
+  <div class="carousel cat-carousel" data-auto="30" data-reverse>
     {% for c in categories %}
     <a class="cat-card" href="{% url 'product_list' %}?categorie={{ c.slug }}">
       <div class="cat-img">{% if c.cover %}<img src="{{ c.cover }}" alt="{{ c.name }}" loading="lazy">{% else %}<div class="ph cues"></div>{% endif %}</div>
@@ -90,7 +85,7 @@
 {% if brands %}
 <section class="section brands-section">
   <h2 class="section-title lined"><span>Nos marques</span></h2>
-  <div class="carousel brands">
+  <div class="carousel brands" data-auto="25">
     {% for b in brands %}
     <a class="brand-logo" href="{% url 'product_list' %}?marque={{ b.pk }}" title="{{ b.name }}">
       {% if b.logo %}<img src="{{ b.logo.url }}" alt="{{ b.name }}">{% else %}<span>{{ b.name }}</span>{% endif %}
@@ -99,4 +94,54 @@
   </div>
 </section>
 {% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+{
+  // Défilement automatique et infini des rangées de photos de l'accueil.
+  // Pause au toucher / survol / clavier, reprise 3 s après.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.carousel[data-auto]').forEach(el => {
+    const items = [...el.children];
+    if (reduce || items.length < 2) return;
+    // Dupliquer les éléments pour une boucle sans fin
+    items.forEach(it => {
+      const c = it.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      c.querySelectorAll('a, button, input').forEach(x => x.tabIndex = -1);
+      if (c.tagName === 'A') c.tabIndex = -1;
+      el.append(c);
+    });
+    el.classList.add('auto');
+    const speed = +el.dataset.auto || 35;          // pixels par seconde
+    const dir = el.hasAttribute('data-reverse') ? -1 : 1;
+    let pos = 0, last = 0, pausedUntil = 0, hover = false, visible = true;
+    const half = () => el.scrollWidth / 2;
+    if (dir < 0) { pos = half(); el.scrollLeft = pos; }
+
+    const pause = (ms = 3000) => { pausedUntil = performance.now() + ms; };
+    el.addEventListener('pointerdown', () => pause());
+    el.addEventListener('touchstart', () => pause(), {passive: true});
+    el.addEventListener('wheel', () => pause(), {passive: true});
+    el.addEventListener('focusin', () => pause(6000));
+    el.addEventListener('mouseenter', () => hover = true);
+    el.addEventListener('mouseleave', () => { hover = false; pause(800); });
+    el.addEventListener('scroll', () => { if (performance.now() < pausedUntil) pos = el.scrollLeft; }, {passive: true});
+    new IntersectionObserver(e => visible = e[0].isIntersecting).observe(el);
+
+    function step(t) {
+      const dt = last ? Math.min(t - last, 64) : 0; last = t;
+      if (visible && !hover && t > pausedUntil && !document.hidden) {
+        pos += dir * speed * dt / 1000;
+        const h = half();
+        if (pos >= h) pos -= h;
+        if (pos <= 0) pos += h;
+        el.scrollLeft = pos;
+      }
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+</script>
 {% endblock %}

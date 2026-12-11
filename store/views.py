@@ -6,7 +6,9 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import Case, IntegerField, Q, Value, When
+from django.http import JsonResponse
+from django.urls import reverse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
@@ -65,14 +67,15 @@ def product_list(request):
     game = request.GET.get("jeu", "")
 
     if q:
-        qs = qs.filter(Q(name__icontains=q) | Q(description__icontains=q) | Q(brand__name__icontains=q))
+        qs = _rank(qs.filter(_search_q(q)), q)
     if cat:
         qs = qs.filter(category__slug=cat)
     if brand:
         qs = qs.filter(brand_id=brand)
     if game in dict(GAMES):
         qs = qs.filter(Q(game=game) | Q(game="all"))  # les articles "tous jeux" restent visibles
-    qs = qs.order_by({"prix_asc": "price", "prix_desc": "-price"}.get(sort, "-created_at"))
+    order = {"prix_asc": "price", "prix_desc": "-price"}.get(sort, "-created_at")
+    qs = qs.order_by("rank", order) if q and sort == "recent" else qs.order_by(order)
 
     page = Paginator(qs, 12).get_page(request.GET.get("page"))
     params = request.GET.copy()
@@ -82,6 +85,42 @@ def product_list(request):
         "categories": Category.objects.all(), "brands": Brand.objects.all(),
         "querystring": params.urlencode(),
     })
+
+
+def _search_q(q):
+    """Chaque mot doit apparaître dans le nom, la catégorie, la marque ou la description."""
+    cond = Q()
+    for word in q.split():
+        cond &= (Q(name__icontains=word) | Q(category__name__icontains=word)
+                 | Q(brand__name__icontains=word) | Q(description__icontains=word))
+    return cond
+
+
+def _rank(qs, q):
+    """Les articles dont le NOM contient la recherche passent en premier."""
+    name_match = Q()
+    for word in q.split():
+        name_match &= Q(name__icontains=word)
+    first = q.split()[0]
+    return qs.annotate(rank=Case(
+        When(Q(name__istartswith=first) & name_match, then=Value(0)),  # commence par le mot
+        When(name_match, then=Value(1)),                                # le contient
+        default=Value(2), output_field=IntegerField()))
+
+
+def search_suggest(request):
+    q = request.GET.get("q", "").strip()
+    if len(q) < 2:
+        return JsonResponse({"results": [], "total": 0})
+    qs = _rank(_active().filter(_search_q(q)), q).order_by("rank", "name")
+    results = [{
+        "name": p.name,
+        "url": reverse("product_detail", args=[p.slug]),
+        "price": f"{p.price:,.2f}".replace(",", " ").replace(".", ",") + " dh",
+        "category": p.category.name if p.category else "",
+        "image": p.image.url if p.image else "",
+    } for p in qs[:6]]
+    return JsonResponse({"results": results, "total": qs.count()})
 
 
 def product_detail(request, slug):

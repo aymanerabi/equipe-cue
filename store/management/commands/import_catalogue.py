@@ -38,5 +38,7 @@ class Command(BaseCommand):
 
         if o["masquer_demo"]:
             from store.management.commands.seed_demo import DEMO
-            n = Product.objects.filter(name__in=[d[0] for d in DEMO]).update(is_active=False)
-            self.stdout.write(f"{n} articles de démo masqués.")
+            # On garde les tables de billard (vendues par le client)
+            n = (Product.objects.filter(name__in=[d[0] for d in DEMO])
+                 .exclude(category__name="Tables de billard").update(is_active=False))
+            self.stdout.write(f"{n} articles de démo masqués (tables de billard conservées).")

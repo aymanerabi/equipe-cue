@@ -1,0 +1,73 @@
+<form class="search{% if q %} open{% endif %}" id="search" action="{% url 'product_list' %}" role="search" autocomplete="off">
+  <div class="search-box">
+    <svg class="search-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" name="q" id="searchInput" value="{{ q|default:'' }}"
+           placeholder="Rechercher : canne, tapis, craie, billes…" aria-label="Rechercher un produit"
+           aria-controls="searchResults" aria-autocomplete="list">
+    <button type="button" class="search-clear" id="searchClear" aria-label="Effacer" hidden>✕</button>
+    <button class="search-go">Rechercher</button>
+  </div>
+  <div class="search-results" id="searchResults" role="listbox" hidden></div>
+</form>
+<script>
+{
+  const form = document.getElementById('search'), inp = document.getElementById('searchInput');
+  const box = document.getElementById('searchResults'), clr = document.getElementById('searchClear');
+  const url = "{% url 'search_suggest' %}";
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let timer, ctrl, active = -1;
+
+  function close() { box.hidden = true; active = -1; }
+  function render(data, q) {
+    if (!data.results.length) {
+      box.innerHTML = `<p class="sr-empty">Aucun article pour « ${esc(q)} »</p>`;
+    } else {
+      box.innerHTML = data.results.map(r => `
+        <a class="sr-item" role="option" href="${esc(r.url)}">
+          ${r.image ? `<img src="${esc(r.image)}" alt="">` : '<span class="sr-ph">ÉC</span>'}
+          <span class="sr-txt"><strong>${esc(r.name)}</strong><small>${esc(r.category)}</small></span>
+          <span class="sr-price">${esc(r.price)}</span>
+        </a>`).join('') +
+        `<button class="sr-all">Voir les ${data.total} résultat${data.total > 1 ? 's' : ''} ›</button>`;
+    }
+    box.hidden = false;
+  }
+  inp.addEventListener('input', () => {
+    const q = inp.value.trim(); clr.hidden = !inp.value;
+    clearTimeout(timer);
+    if (q.length < 2) return close();
+    timer = setTimeout(async () => {
+      ctrl?.abort(); ctrl = new AbortController();
+      try {
+        const r = await fetch(url + '?q=' + encodeURIComponent(q), {signal: ctrl.signal});
+        render(await r.json(), q);
+      } catch (e) {}
+    }, 200);
+  });
+  inp.addEventListener('keydown', e => {
+    const items = [...box.querySelectorAll('.sr-item')];
+    if (box.hidden || !items.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      active = (active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+      items.forEach((it, i) => it.classList.toggle('on', i === active));
+    } else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); items[active].click(); }
+    else if (e.key === 'Escape') close();
+  });
+  clr.onclick = () => { inp.value = ''; clr.hidden = true; close(); inp.focus(); };
+  clr.hidden = !inp.value;
+  document.addEventListener('click', e => { if (!form.contains(e.target)) close(); });
+
+  // Icône loupe : ouvrir / fermer la recherche
+  const tog = document.getElementById('searchToggle');
+  tog.onclick = () => {
+    const open = form.classList.toggle('open');
+    tog.setAttribute('aria-expanded', open);
+    if (open) inp.focus(); else close();
+  };
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && box.hidden) { form.classList.remove('open'); tog.setAttribute('aria-expanded', false); tog.focus(); }
+  });
+  inp.addEventListener('focus', () => { if (box.innerHTML && inp.value.trim().length > 1) box.hidden = false; });
+}
+</script>

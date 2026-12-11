@@ -9,6 +9,7 @@ urlpatterns = [
     # Vitrine (clients)
     path("", views.home, name="home"),
     path("produits/", views.product_list, name="product_list"),
+    path("recherche/suggestions/", views.search_suggest, name="search_suggest"),
     path("produit/<slug:slug>/", views.product_detail, name="product_detail"),
     path("panier/", views.cart_detail, name="cart_detail"),
     path("panier/ajouter/<int:pk>/", views.cart_add, name="cart_add"),
