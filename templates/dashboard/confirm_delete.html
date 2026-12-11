@@ -1,0 +1,11 @@
+{% extends "dashboard/layout.html" %}
+{% block dash %}
+<div class="panel narrow center">
+  <h2 class="dash-title">Supprimer « {{ object }} » ?</h2>
+  <p class="muted">Cette action est définitive.</p>
+  <form method="post">{% csrf_token %}
+    <button class="btn btn-danger">Oui, supprimer</button>
+    <a href="{{ back_url }}" class="btn btn-outline">Annuler</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,110 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <div class="topbar">
+    Commandes et conseils via WhatsApp<br>
+    <a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" rel="noopener">{{ WHATSAPP_DISPLAY }}</a>
+  </div>
+
+  <header class="header">
+    <button class="icon-btn" id="menuBtn" aria-label="Menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+    <a href="{% url 'home' %}" class="brand">{% include "partials/logo.html" %}<span>{{ SITE_NAME }}</span></a>
+    <nav class="nav-desktop">
+      <a href="{% url 'product_list' %}">Produits</a>
+      {% for c in nav_categories|slice:":4" %}<a href="{% url 'product_list' %}?categorie={{ c.slug }}">{{ c.name }}</a>{% endfor %}
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Rechercher">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <a href="{% url 'cart_detail' %}" class="icon-btn cart-btn" aria-label="Panier">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        {% if cart_count %}<span class="badge">{{ cart_count }}</span>{% endif %}
+      </a>
+      {% if user.is_authenticated %}
+        <a href="{% if user.is_staff %}{% url 'dash_home' %}{% else %}{% url 'my_orders' %}{% endif %}" class="icon-btn" aria-label="Mon compte">
+      {% else %}
+        <a href="{% url 'login' %}" class="icon-btn" aria-label="Connexion">
+      {% endif %}
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <form class="searchbar" id="searchBar" action="{% url 'product_list' %}">
+    <input class="input" name="q" placeholder="Rechercher une canne, un étui…" value="{{ q|default:'' }}">
+  </form>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">{% include "partials/logo.html" %}<strong>{{ SITE_NAME }}</strong></div>
+    <a href="{% url 'home' %}">Accueil</a>
+    <a href="{% url 'product_list' %}">Tous les produits</a>
+    {% for c in nav_categories %}<a class="sub" href="{% url 'product_list' %}?categorie={{ c.slug }}">{{ c.name }}</a>{% endfor %}
+    <hr>
+    {% if user.is_authenticated %}
+      <span class="drawer-user">Connecté : {{ user.get_full_name|default:user.username }}</span>
+      {% if user.is_staff %}<a href="{% url 'dash_home' %}" class="gold">⚙ Espace admin</a>{% endif %}
+      <a href="{% url 'my_orders' %}">Mes commandes</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="linkbtn">Déconnexion</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Connexion</a>
+      <a href="{% url 'register' %}">Créer un compte</a>
+    {% endif %}
+  </aside>
+
+  {% if messages %}
+  <div class="messages">
+    {% for m in messages %}<div class="msg msg-{{ m.tags }}">{{ m }}</div>{% endfor %}
+  </div>
+  {% endif %}
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h2 class="footer-title">{{ SITE_NAME }}</h2>
+        <p class="muted">{{ SITE_TAGLINE }}</p>
+      </div>
+      <div>
+        <h3>Navigation</h3>
+        <a href="{% url 'product_list' %}">Produits</a>
+        <a href="{% url 'cart_detail' %}">Panier</a>
+        {% if user.is_authenticated %}<a href="{% url 'my_orders' %}">Mes commandes</a>{% else %}<a href="{% url 'login' %}">Mon compte</a>{% endif %}
+        <a href="{% if user.is_staff %}{% url 'dash_home' %}{% else %}{% url 'dash_login' %}{% endif %}" class="admin-link">🔒 Espace admin</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" rel="noopener">{{ WHATSAPP_DISPLAY }}</a>
+        <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>
+      </div>
+    </div>
+    <p class="copy">© {% now "Y" %} {{ SITE_NAME }}. Tous droits réservés.</p>
+  </footer>
+
+  <script>
+    const d = document.getElementById('drawer'), o = document.getElementById('overlay');
+    const toggle = (s) => { d.classList.toggle('open', s); o.classList.toggle('open', s); };
+    document.getElementById('menuBtn').onclick = () => toggle(true);
+    o.onclick = () => toggle(false);
+    document.getElementById('searchBtn').onclick = () => {
+      const b = document.getElementById('searchBar'); b.classList.toggle('open');
+      if (b.classList.contains('open')) b.querySelector('input').focus();
+    };
+    setTimeout(() => document.querySelectorAll('.msg').forEach(m => m.classList.add('hide')), 4000);
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

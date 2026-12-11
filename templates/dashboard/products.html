@@ -1,0 +1,28 @@
+{% extends "dashboard/layout.html" %}
+{% block dash %}
+<div class="dash-bar">
+  <form method="get"><input class="input" name="q" value="{{ q }}" placeholder="Rechercher un article…"></form>
+  <a href="{% url 'dash_product_create' %}" class="btn btn-gold">+ Ajouter un article</a>
+</div>
+<div class="table-wrap">
+<table class="table">
+  <thead><tr><th></th><th>Article</th><th>Catégorie</th><th>Prix</th><th>Stock</th><th>Visible</th><th></th></tr></thead>
+  <tbody>
+  {% for p in products %}
+  <tr>
+    <td class="t-thumb">{% if p.image %}<img src="{{ p.image.url }}" alt="">{% else %}<div class="ph">ÉC</div>{% endif %}</td>
+    <td><strong>{{ p.name }}</strong>{% if p.is_featured %} <span class="pill">★ Accueil</span>{% endif %}<br><small class="muted">{{ p.get_game_display }}{% if p.brand %} · {{ p.brand }}{% endif %}{% if p.n_imgs %} · {{ p.n_imgs|add:1 }} images{% endif %}</small></td>
+    <td>{{ p.category|default:"—" }}</td>
+    <td>{{ p.price|floatformat:"2g" }} dh</td>
+    <td class="{% if p.stock == 0 %}danger{% endif %}">{{ p.stock }}</td>
+    <td>{% if p.is_active %}✓{% else %}<span class="muted">—</span>{% endif %}</td>
+    <td class="actions">
+      <a href="{% url 'dash_product_edit' p.pk %}" class="btn btn-sm btn-outline">Modifier</a>
+      <a href="{% url 'dash_product_delete' p.pk %}" class="btn btn-sm btn-danger">Suppr.</a>
+    </td>
+  </tr>
+  {% empty %}<tr><td colspan="7" class="center muted">Aucun article. <a class="gold" href="{% url 'dash_product_create' %}">Ajoutez le premier</a>.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

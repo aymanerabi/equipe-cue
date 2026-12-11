@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Commande — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="section container narrow">
+  <h1 class="section-title">Finaliser la commande</h1>
+  <div class="panel">
+    <h3>Récapitulatif</h3>
+    {% for i in items %}<div class="line"><span>{{ i.quantity }} × {{ i.product.name }}</span><span>{{ i.subtotal|floatformat:"2g" }} dh</span></div>{% endfor %}
+    <div class="line total"><span>Total</span><strong>{{ total|floatformat:"2g" }} dh</strong></div>
+    <p class="muted small">Paiement à la livraison.</p>
+  </div>
+  <form method="post" class="panel form">
+    {% csrf_token %}
+    {% include "partials/form_fields.html" %}
+    <button class="btn btn-gold block">Confirmer la commande</button>
+  </form>
+</section>
+{% endblock %}

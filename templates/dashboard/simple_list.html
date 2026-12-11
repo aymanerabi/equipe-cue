@@ -1,0 +1,29 @@
+{% extends "dashboard/layout.html" %}
+{% block dash %}
+<div class="dash-bar">
+  <h2 class="dash-title">{{ title }}</h2>
+  <a href="{% url add_url %}" class="btn btn-gold">+ Ajouter</a>
+</div>
+<div class="table-wrap">
+<table class="table">
+  <thead><tr><th></th><th>Nom</th><th>Articles</th><th></th></tr></thead>
+  <tbody>
+  {% for it in items %}
+  <tr>
+    <td class="t-thumb">
+      {% if img_field == "image" and it.image %}<img src="{{ it.image.url }}" alt="">
+      {% elif img_field == "logo" and it.logo %}<img src="{{ it.logo.url }}" alt="">
+      {% else %}<div class="ph">ÉC</div>{% endif %}
+    </td>
+    <td><strong>{{ it.name }}</strong></td>
+    <td>{{ it.n }}</td>
+    <td class="actions">
+      <a href="{% url edit_url it.pk %}" class="btn btn-sm btn-outline">Modifier</a>
+      <a href="{% url delete_url it.pk %}" class="btn btn-sm btn-danger">Suppr.</a>
+    </td>
+  </tr>
+  {% empty %}<tr><td colspan="4" class="center muted">Rien pour le moment.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

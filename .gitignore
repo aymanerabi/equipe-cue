@@ -1,0 +1,17 @@
+# Environnement
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Données locales (base, photos uploadées)
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# Archives de mise à jour
+*.zip
+
+# Secrets
+.env

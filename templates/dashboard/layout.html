@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Admin — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="dash container">
+  <div class="dash-head">
+    <span class="dash-label">⚙ Espace administrateur — {{ user.get_full_name|default:user.username }}</span>
+    <div class="dash-head-actions">
+      <a href="{% url 'dash_product_create' %}" class="btn btn-gold btn-sm">+ Ajouter un article</a>
+      <a href="{% url 'home' %}" class="btn btn-outline btn-sm" target="_blank">Voir la boutique</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-outline btn-sm">Déconnexion</button></form>
+    </div>
+  </div>
+  {% with n=request.resolver_match.url_name %}
+  <nav class="dash-tabs">
+    <a href="{% url 'dash_home' %}" class="{% if n == 'dash_home' %}active{% endif %}">Tableau de bord</a>
+    <a href="{% url 'dash_products' %}" class="{% if 'product' in n %}active{% endif %}">Articles</a>
+    <a href="{% url 'dash_categories' %}" class="{% if 'categor' in n %}active{% endif %}">Catégories</a>
+    <a href="{% url 'dash_brands' %}" class="{% if 'brand' in n %}active{% endif %}">Marques</a>
+    <a href="{% url 'dash_orders' %}" class="{% if 'order' in n %}active{% endif %}">Commandes</a>
+    <a href="{% url 'dash_clients' %}" class="{% if n == 'dash_clients' %}active{% endif %}">Clients</a>
+  </nav>
+  {% endwith %}
+  {% block dash %}{% endblock %}
+</section>
+{% endblock %}

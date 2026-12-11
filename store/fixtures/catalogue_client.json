@@ -1,0 +1,530 @@
+[
+ {
+  "name": "Outil de pointe de queue (taille-procédé)",
+  "category": "Entretien & réparation",
+  "game": "all",
+  "price": 15,
+  "old_price": 19,
+  "image": "01-outil-de-pointe-de-queue-taille-procede.jpg"
+ },
+ {
+  "name": "Valise aluminium monobloc",
+  "category": "Étuis",
+  "game": "all",
+  "price": 649,
+  "old_price": 699,
+  "image": "02-valise-aluminium-monobloc.jpg"
+ },
+ {
+  "name": "Tapis CPBA SD-700",
+  "category": "Tapis & draps",
+  "game": "all",
+  "price": 799,
+  "old_price": 819,
+  "image": "03-tapis-cpba-sd-700.jpg"
+ },
+ {
+  "name": "Valise cuir monobloc",
+  "category": "Étuis",
+  "game": "all",
+  "price": 379,
+  "old_price": 399,
+  "image": "04-valise-cuir-monobloc.jpg"
+ },
+ {
+  "name": "Tapis original 7811",
+  "category": "Tapis & draps",
+  "game": "all",
+  "price": 565,
+  "old_price": 580,
+  "image": "05-tapis-original-7811.jpg"
+ },
+ {
+  "name": "Colle Loolifl (1 pièce)",
+  "category": "Entretien & réparation",
+  "game": "all",
+  "price": 20,
+  "old_price": 23,
+  "image": "06-colle-loolifl-1-piece.jpg"
+ },
+ {
+  "name": "Support à queues de billard (10 trous)",
+  "category": "Supports & rangement",
+  "game": "all",
+  "price": 399,
+  "old_price": 449,
+  "image": "07-support-a-queues-de-billard-10-trous.jpg"
+ },
+ {
+  "name": "Canne hajla noir",
+  "category": "Cannes",
+  "game": "all",
+  "price": 99,
+  "old_price": 109,
+  "image": "08-canne-hajla-noir.jpg"
+ },
+ {
+  "name": "Les bandes (caoutchouc de bande)",
+  "category": "Pièces de table & monnayeurs",
+  "game": "all",
+  "price": 349,
+  "old_price": 389,
+  "image": "09-les-bandes-caoutchouc-de-bande.jpg"
+ },
+ {
+  "name": "Porte-craie magnétique",
+  "category": "Supports de craie",
+  "game": "all",
+  "price": 49,
+  "old_price": 55,
+  "image": "10-porte-craie-magnetique.jpg"
+ },
+ {
+  "name": "Ensemble de 6 coins de poches (filets)",
+  "category": "Pièces de table & monnayeurs",
+  "game": "all",
+  "price": 149,
+  "old_price": 159,
+  "image": "11-ensemble-de-6-coins-de-poches-filets.jpg"
+ },
+ {
+  "name": "Billes de billard",
+  "category": "Billes",
+  "game": "all",
+  "price": 229,
+  "old_price": 239,
+  "image": "12-billes-de-billard.jpg"
+ },
+ {
+  "name": "Ressort de monnayeur",
+  "category": "Pièces de table & monnayeurs",
+  "game": "all",
+  "price": 7,
+  "old_price": 8,
+  "image": "13-ressort-de-monnayeur.jpg"
+ },
+ {
+  "name": "Tapis 7272",
+  "category": "Tapis & draps",
+  "game": "all",
+  "price": 249,
+  "old_price": 259,
+  "image": "14-tapis-7272.jpg"
+ },
+ {
+  "name": "Brosse de billard",
+  "category": "Entretien & réparation",
+  "game": "all",
+  "price": 79,
+  "old_price": 89,
+  "image": "15-brosse-de-billard.jpg"
+ },
+ {
+  "name": "Triangle de billard en plastique",
+  "category": "Accessoires",
+  "game": "all",
+  "price": 25,
+  "old_price": 29,
+  "image": "16-triangle-de-billard-en-plastique.jpg"
+ },
+ {
+  "name": "Boules de babyfoot",
+  "category": "Babyfoot",
+  "game": "babyfoot",
+  "price": 4,
+  "old_price": 5,
+  "image": "17-boules-de-babyfoot.jpg"
+ },
+ {
+  "name": "Elk Master Tip original (14 mm)",
+  "category": "Procédés (tips)",
+  "game": "all",
+  "price": 399,
+  "old_price": 419,
+  "image": "18-elk-master-tip-original-14-mm.jpg"
+ },
+ {
+  "name": "Ensemble de 6 doublures de poches",
+  "category": "Pièces de table & monnayeurs",
+  "game": "all",
+  "price": 129,
+  "old_price": 139,
+  "image": "19-ensemble-de-6-doublures-de-poches.jpg"
+ },
+ {
+  "name": "Ressort normal babyfoot",
+  "category": "Babyfoot",
+  "game": "babyfoot",
+  "price": 5,
+  "old_price": 6,
+  "image": "20-ressort-normal-babyfoot.jpg"
+ },
+ {
+  "name": "Fer à repasser électrique pour tapis",
+  "category": "Entretien & réparation",
+  "game": "all",
+  "price": 1449,
+  "old_price": 1499,
+  "image": "21-fer-a-repasser-electrique-pour-tapis.jpg"
+ },
+ {
+  "name": "Support mural pour queues",
+  "category": "Supports & rangement",
+  "game": "all",
+  "price": 119,
+  "old_price": 129,
+  "image": "22-support-mural-pour-queues.jpg"
+ },
+ {
+  "name": "Support X et râteau",
+  "category": "Accessoires",
+  "game": "all",
+  "price": 69,
+  "old_price": 79,
+  "image": "23-support-x-et-rateau.jpg"
+ },
+ {
+  "name": "Tapis rapide MOORJ 300",
+  "category": "Tapis & draps",
+  "game": "all",
+  "price": 649,
+  "old_price": 679,
+  "image": "24-tapis-rapide-moorj-300.jpg"
+ },
+ {
+  "name": "Craie verte (12 pièces)",
+  "category": "Craies",
+  "game": "all",
+  "price": 29,
+  "old_price": 30,
+  "image": "25-craie-verte-12-pieces.jpg"
+ },
+ {
+  "name": "Monnayeur SIMPLEX avec 100 jetons",
+  "category": "Pièces de table & monnayeurs",
+  "game": "all",
+  "price": 1599,
+  "old_price": 1699,
+  "image": "26-monnayeur-simplex-avec-100-jetons.jpg"
+ },
+ {
+  "name": "Craie bleue (144 pièces)",
+  "category": "Craies",
+  "game": "all",
+  "price": 299,
+  "old_price": 319,
+  "image": "27-craie-bleue-144-pieces.jpg"
+ },
+ {
+  "name": "Marqueur blanc pour tapis",
+  "category": "Accessoires",
+  "game": "all",
+  "price": 15,
+  "old_price": 19,
+  "image": "28-marqueur-blanc-pour-tapis.jpg"
+ },
+ {
+  "name": "Support monnayeur de billard",
+  "category": "Pièces de table & monnayeurs",
+  "game": "all",
+  "price": 99,
+  "old_price": 119,
+  "image": "29-support-monnayeur-de-billard.jpg"
+ },
+ {
+  "name": "Aramith Pool Ball",
+  "category": "Billes",
+  "game": "british",
+  "price": 579,
+  "old_price": 599,
+  "image": "30-aramith-pool-ball.jpg"
+ },
+ {
+  "name": "Gants de billard Boodun",
+  "category": "Gants",
+  "game": "all",
+  "price": 99,
+  "old_price": 109,
+  "image": "31-gants-de-billard-boodun.jpg"
+ },
+ {
+  "name": "Canne moyenne 1,20 m",
+  "category": "Cannes",
+  "game": "all",
+  "price": 99,
+  "old_price": 110,
+  "image": "32-canne-moyenne-1-20-m.jpg"
+ },
+ {
+  "name": "Craie Taom bonne qualité",
+  "category": "Craies",
+  "game": "all",
+  "price": 149,
+  "old_price": 179,
+  "image": "33-craie-taom-bonne-qualite.jpg"
+ },
+ {
+  "name": "Protection de queue (embout)",
+  "category": "Accessoires",
+  "game": "all",
+  "price": 6,
+  "old_price": 7,
+  "image": "34-protection-de-queue-embout.jpg"
+ },
+ {
+  "name": "Outil pour réparer les poches",
+  "category": "Entretien & réparation",
+  "game": "all",
+  "price": 90,
+  "old_price": 95,
+  "image": "35-outil-pour-reparer-les-poches.jpg"
+ },
+ {
+  "name": "Tableau de score",
+  "category": "Tableaux de score",
+  "game": "all",
+  "price": 1379,
+  "old_price": 1399,
+  "image": "36-tableau-de-score.jpg"
+ },
+ {
+  "name": "Porte-craie magnétique noir",
+  "category": "Supports de craie",
+  "game": "all",
+  "price": 55,
+  "old_price": 59,
+  "image": "37-porte-craie-magnetique-noir.jpg"
+ },
+ {
+  "name": "Gants de billard Cuesoul",
+  "category": "Gants",
+  "game": "all",
+  "price": 29,
+  "old_price": 35,
+  "image": "38-gants-de-billard-cuesoul.jpg"
+ },
+ {
+  "name": "Billes Ultimate Pool Pro",
+  "category": "Billes",
+  "game": "british",
+  "price": 1799,
+  "old_price": 1820,
+  "image": "39-billes-ultimate-pool-pro.jpg"
+ },
+ {
+  "name": "Télécommande pour tableau de score",
+  "category": "Tableaux de score",
+  "game": "all",
+  "price": 79,
+  "old_price": 89,
+  "image": "40-telecommande-pour-tableau-de-score.jpg"
+ },
+ {
+  "name": "6 gouttières pour poches",
+  "category": "Pièces de table & monnayeurs",
+  "game": "all",
+  "price": 129,
+  "old_price": 139,
+  "image": "41-6-gouttieres-pour-poches.jpg"
+ },
+ {
+  "name": "Jeu de billes américain",
+  "category": "Billes",
+  "game": "american",
+  "price": 279,
+  "old_price": 299,
+  "image": "42-jeu-de-billes-americain.jpg"
+ },
+ {
+  "name": "Tapis original (nouvel arrivage)",
+  "category": "Tapis & draps",
+  "game": "all",
+  "price": 900,
+  "old_price": 950,
+  "image": "43-tapis-original-nouvel-arrivage.jpg"
+ },
+ {
+  "name": "2 protecteurs de queue",
+  "category": "Accessoires",
+  "game": "all",
+  "price": 6,
+  "old_price": 7,
+  "image": "44-2-protecteurs-de-queue.jpg"
+ },
+ {
+  "name": "Produits d'entretien pour billes",
+  "category": "Entretien & réparation",
+  "game": "all",
+  "price": 129,
+  "old_price": 139,
+  "image": "45-produits-d-entretien-pour-billes.jpg"
+ },
+ {
+  "name": "Canne carbone GramaX",
+  "category": "Cannes",
+  "game": "all",
+  "price": 299,
+  "old_price": 349,
+  "image": "46-canne-carbone-gramax.jpg"
+ },
+ {
+  "name": "Boules de billard 3 couleurs",
+  "category": "Billes",
+  "game": "all",
+  "price": 69,
+  "old_price": 79,
+  "image": "47-boules-de-billard-3-couleurs.jpg"
+ },
+ {
+  "name": "2 crochets cuivre",
+  "category": "Pièces de table & monnayeurs",
+  "game": "all",
+  "price": 229,
+  "old_price": 239,
+  "image": "48-2-crochets-cuivre.jpg"
+ },
+ {
+  "name": "Colle Super Glue (1 pièce)",
+  "category": "Entretien & réparation",
+  "game": "all",
+  "price": 15,
+  "old_price": 20,
+  "image": "49-colle-super-glue-1-piece.jpg"
+ },
+ {
+  "name": "Craie bleue (12 pièces)",
+  "category": "Craies",
+  "game": "all",
+  "price": 30,
+  "old_price": 32,
+  "image": "50-craie-bleue-12-pieces.jpg"
+ },
+ {
+  "name": "Outil multifonctionnel pour procédés",
+  "category": "Entretien & réparation",
+  "game": "all",
+  "price": 129,
+  "old_price": 149,
+  "image": "51-outil-multifonctionnel-pour-procedes.jpg"
+ },
+ {
+  "name": "Machine automatique de nettoyage de billes",
+  "category": "Entretien & réparation",
+  "game": "all",
+  "price": 2479,
+  "old_price": 2600,
+  "image": "52-machine-automatique-de-nettoyage-de-billes.jpg"
+ },
+ {
+  "name": "Ressort extérieur original babyfoot",
+  "category": "Babyfoot",
+  "game": "babyfoot",
+  "price": 7,
+  "old_price": 8,
+  "image": "53-ressort-exterieur-original-babyfoot.jpg"
+ },
+ {
+  "name": "Axe babyfoot (1 pièce)",
+  "category": "Babyfoot",
+  "game": "babyfoot",
+  "price": 269,
+  "old_price": 279,
+  "image": "54-axe-babyfoot-1-piece.jpg"
+ },
+ {
+  "name": "Chapeaux porte-craie",
+  "category": "Supports de craie",
+  "game": "all",
+  "price": 10,
+  "old_price": 13,
+  "image": "55-chapeaux-porte-craie.jpg"
+ },
+ {
+  "name": "Craies de billard de qualité (Triangle)",
+  "category": "Craies",
+  "game": "all",
+  "price": 749,
+  "old_price": 799,
+  "image": "56-craies-de-billard-de-qualite-triangle.jpg"
+ },
+ {
+  "name": "Canne monobloc SLP",
+  "category": "Cannes",
+  "game": "all",
+  "price": 399,
+  "old_price": 429,
+  "image": "57-canne-monobloc-slp.jpg"
+ },
+ {
+  "name": "Gants Partners Billards",
+  "category": "Gants",
+  "game": "all",
+  "price": 29,
+  "old_price": 40,
+  "image": "58-gants-partners-billards.jpg"
+ },
+ {
+  "name": "Gants de billard trois doigts",
+  "category": "Gants",
+  "game": "all",
+  "price": 25,
+  "old_price": 35,
+  "image": "59-gants-de-billard-trois-doigts.jpg"
+ },
+ {
+  "name": "Canne Master Cue 3/4",
+  "category": "Cannes",
+  "game": "snooker",
+  "price": 279,
+  "old_price": 289,
+  "image": "60-canne-master-cue-3-4.jpg"
+ },
+ {
+  "name": "Triangle de billard en plastique (grand)",
+  "category": "Accessoires",
+  "game": "all",
+  "price": 99,
+  "old_price": 109,
+  "image": "61-triangle-de-billard-en-plastique-grand.jpg"
+ },
+ {
+  "name": "Boule standard blanche",
+  "category": "Billes",
+  "game": "all",
+  "price": 25,
+  "old_price": 30,
+  "image": "62-boule-standard-blanche.jpg"
+ },
+ {
+  "name": "Bille blanche snooker",
+  "category": "Billes",
+  "game": "snooker",
+  "price": 79,
+  "old_price": 89,
+  "image": "63-bille-blanche-snooker.jpg"
+ },
+ {
+  "name": "Billes Pool Super Aramith",
+  "category": "Billes",
+  "game": "british",
+  "price": 1349,
+  "old_price": 1449,
+  "image": "64-billes-pool-super-aramith.jpg"
+ },
+ {
+  "name": "Tip LP 09 mm / 10 mm",
+  "category": "Procédés (tips)",
+  "game": "all",
+  "price": 159,
+  "old_price": 169,
+  "image": "65-tip-lp-09-mm-10-mm.jpg"
+ },
+ {
+  "name": "Poteau de babyfoot (1 pièce)",
+  "category": "Babyfoot",
+  "game": "babyfoot",
+  "price": 35,
+  "old_price": 40,
+  "image": "66-poteau-de-babyfoot-1-piece.jpg"
+ }
+]

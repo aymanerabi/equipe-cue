@@ -1,0 +1,24 @@
+{% extends "dashboard/layout.html" %}
+{% block dash %}
+<a href="{% url 'dash_orders' %}" class="back">‹ Commandes</a>
+<h2 class="dash-title">Commande #{{ order.pk }} <span class="status s-{{ order.status }}">{{ order.get_status_display }}</span></h2>
+<div class="two-col">
+  <div class="panel">
+    <h3>Client</h3>
+    <p><strong>{{ order.full_name }}</strong> <span class="muted">({{ order.user.username }})</span></p>
+    <p>📞 <a class="gold" href="https://wa.me/{{ order.phone|cut:' '|cut:'+' }}" target="_blank" rel="noopener">{{ order.phone }}</a></p>
+    <p>📍 {{ order.city }} — {{ order.address }}</p>
+    {% if order.note %}<p class="muted">Note : {{ order.note }}</p>{% endif %}
+    <p class="muted small">{{ order.created_at|date:"d/m/Y H:i" }}</p>
+  </div>
+  <div class="panel">
+    <h3>Articles</h3>
+    {% for it in order.items.all %}<div class="line"><span>{{ it.quantity }} × {{ it.product_name }}</span><span>{{ it.subtotal|floatformat:"2g" }} dh</span></div>{% endfor %}
+    <div class="line total"><span>Total</span><strong>{{ order.total|floatformat:"2g" }} dh</strong></div>
+    <form method="post" class="status-form">{% csrf_token %}
+      {{ form.status }}
+      <button class="btn btn-gold">Mettre à jour</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

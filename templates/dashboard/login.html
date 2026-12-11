@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Connexion admin — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="admin-login">
+  <div class="admin-card">
+    <div class="admin-lock">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    </div>
+    <h1>Espace administrateur</h1>
+    <p class="muted">Connectez-vous pour ajouter des articles, des images et gérer les commandes.</p>
+    <form method="post" class="form">
+      {% csrf_token %}
+      {% include "partials/form_fields.html" %}
+      <button class="btn btn-gold block">Accéder à l'espace admin</button>
+    </form>
+    <p class="small muted center">Vous êtes client ? <a class="gold" href="{% url 'login' %}">Connexion client</a></p>
+  </div>
+</section>
+{% endblock %}

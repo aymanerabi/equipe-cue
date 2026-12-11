@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section container narrow center">
+  <div class="success-icon">✓</div>
+  <h1 class="section-title">Merci {{ order.full_name }} !</h1>
+  <p>Votre commande <strong>#{{ order.pk }}</strong> ({{ order.total|floatformat:"2g" }} dh) a bien été enregistrée.</p>
+  <p class="muted">Envoyez-nous la confirmation sur WhatsApp pour accélérer le traitement.</p>
+  <a href="{{ wa_url }}" target="_blank" rel="noopener" class="btn btn-wa">Envoyer sur WhatsApp</a>
+  <p><a href="{% url 'my_orders' %}" class="gold">Voir mes commandes</a></p>
+</section>
+{% endblock %}

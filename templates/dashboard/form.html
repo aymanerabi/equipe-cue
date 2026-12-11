@@ -1,0 +1,23 @@
+{% extends "dashboard/layout.html" %}
+{% block dash %}
+<a href="{{ back_url }}" class="back">‹ Retour</a>
+<h2 class="dash-title">{{ title }}</h2>
+<form method="post" enctype="multipart/form-data" class="panel form dash-form">
+  {% csrf_token %}
+  <img id="preview" class="preview" alt=""
+       {% if object.image %}src="{{ object.image.url }}"{% elif object.logo %}src="{{ object.logo.url }}"{% else %}hidden{% endif %}>
+  {% include "partials/form_fields.html" %}
+  <div class="form-actions">
+    <button class="btn btn-gold">Enregistrer</button>
+    <a href="{{ back_url }}" class="btn btn-outline">Annuler</a>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.querySelectorAll('input[type=file]').forEach(inp => inp.addEventListener('change', e => {
+    const f = e.target.files[0], img = document.getElementById('preview');
+    if (f) { img.src = URL.createObjectURL(f); img.hidden = false; }
+  }));
+</script>
+{% endblock %}

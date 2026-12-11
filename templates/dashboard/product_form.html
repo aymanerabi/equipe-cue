@@ -1,0 +1,91 @@
+{% extends "dashboard/layout.html" %}
+{% block dash %}
+<a href="{{ back_url }}" class="back">‹ Retour</a>
+<h2 class="dash-title">{{ title }}</h2>
+<form method="post" enctype="multipart/form-data" class="panel form dash-form" id="productForm">
+  {% csrf_token %}
+  <img id="preview" class="preview" alt="" {% if object.image %}src="{{ object.image.url }}"{% else %}hidden{% endif %}>
+  {% include "partials/form_fields.html" %}
+
+  {% if object.images.all %}
+  <h3 class="sub-title">Photos déjà enregistrées</h3>
+  <div class="gallery-edit">
+    {% for im in object.images.all %}
+    <div class="g-item">
+      <img src="{{ im.image.url }}" alt="">
+      <input class="input" name="cap_{{ im.pk }}" value="{{ im.caption }}" placeholder="Texte de la photo (optionnel)">
+      <label class="field-check"><input type="checkbox" class="checkbox" name="del_{{ im.pk }}" value="1"> <span>Supprimer</span></label>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="form-actions">
+    <button class="btn btn-gold">Enregistrer</button>
+    <a href="{{ back_url }}" class="btn btn-outline">Annuler</a>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+{
+  const MAX = 8;
+  const main = document.getElementById('id_image');
+  main.addEventListener('change', e => {
+    const f = e.target.files[0], img = document.getElementById('preview');
+    if (f) { img.src = URL.createObjectURL(f); img.hidden = false; }
+  });
+
+  // Zone photos multiples : on cumule les sélections
+  const inp = document.getElementById('id_gallery');
+  const field = inp.closest('.field');
+  inp.classList.add('visually-hidden');
+  field.insertAdjacentHTML('beforeend', `
+    <label for="id_gallery" class="dropzone" id="dropzone">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg>
+      <strong>Ajouter des photos</strong>
+      <span class="muted small">Cliquez ou glissez-déposez · <span id="photoCount">0</span>/${MAX}</span>
+    </label>
+    <div class="gallery-edit" id="newGallery"></div>`);
+  const box = document.getElementById('newGallery'), zone = document.getElementById('dropzone');
+  let files = [];
+
+  function sync() {
+    const dt = new DataTransfer();
+    files.forEach(f => dt.items.add(f));
+    inp.files = dt.files;
+    box.innerHTML = '';
+    files.forEach((f, i) => {
+      const d = document.createElement('div'); d.className = 'g-item new';
+      const im = document.createElement('img'); im.src = URL.createObjectURL(f); im.alt = '';
+      const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'g-remove'; rm.textContent = '✕';
+      rm.setAttribute('aria-label', 'Retirer cette photo');
+      rm.onclick = () => { files.splice(i, 1); sync(); };
+      const tag = document.createElement('small'); tag.className = 'muted';
+      tag.textContent = (i === 0 && !main.files.length && {{ object.image|yesno:"true,false" }} === false) ? 'Image principale' : 'Nouvelle photo';
+      d.append(im, rm, tag); box.append(d);
+    });
+    document.getElementById('photoCount').textContent = files.length;
+    zone.classList.toggle('full', files.length >= MAX);
+  }
+  function add(list) {
+    for (const f of list) {
+      if (!f.type.startsWith('image/')) continue;
+      if (files.length >= MAX) { alertMsg(`Maximum ${MAX} photos.`); break; }
+      if (!files.some(x => x.name === f.name && x.size === f.size)) files.push(f);
+    }
+    sync();
+  }
+  function alertMsg(t) {
+    let m = document.getElementById('photoMsg');
+    if (!m) { m = document.createElement('div'); m.id = 'photoMsg'; m.className = 'error'; zone.after(m); }
+    m.textContent = t; setTimeout(() => m.textContent = '', 3000);
+  }
+  inp.addEventListener('change', () => add([...inp.files]));
+  ['dragover', 'dragenter'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.remove('over'); }));
+  zone.addEventListener('drop', e => add([...e.dataTransfer.files]));
+  main.addEventListener('change', sync);
+}
+</script>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ p.name }} — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="section container detail">
+  <div>
+    <div class="detail-img">
+      {% if p.image %}<img id="mainImg" src="{{ p.image.url }}" alt="{{ p.name }}">{% else %}<div class="ph big">ÉC</div>{% endif %}
+      {% if p.discount_percent %}<span class="tag">-{{ p.discount_percent }}%</span>{% endif %}
+    </div>
+    <p class="img-caption muted small" id="mainCap"></p>
+    {% if p.images.all %}
+    <div class="gallery">
+      {% if p.image %}<button class="g-thumb on" data-src="{{ p.image.url }}" data-cap=""><img src="{{ p.image.url }}" alt=""></button>{% endif %}
+      {% for im in p.images.all %}<button class="g-thumb" data-src="{{ im.image.url }}" data-cap="{{ im.caption }}"><img src="{{ im.image.url }}" alt="{{ im.caption }}" loading="lazy"></button>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  <div class="detail-info">
+    <div class="crumbs">
+      <a href="{% url 'product_list' %}">Produits</a>
+      {% if p.category %} / <a href="{% url 'product_list' %}?categorie={{ p.category.slug }}">{{ p.category.name }}</a>{% endif %}
+    </div>
+    {% if p.brand %}<span class="card-brand">{{ p.brand.name }}</span>{% endif %}
+    <h1>{{ p.name }}</h1>
+    <span class="pill">{{ p.get_game_display }}</span>
+    <div class="price big">{{ p.price|floatformat:"2g" }} dh{% if p.old_price %} <s>{{ p.old_price|floatformat:"2g" }} dh</s>{% endif %}</div>
+    <p class="delivery big-delivery">🚚 Livraison à domicile partout au Maroc</p>
+    <p class="stock {% if p.in_stock %}ok{% else %}ko{% endif %}">
+      {% if p.in_stock %}● En stock ({{ p.stock }}){% else %}● Rupture de stock{% endif %}
+    </p>
+
+    {% if p.in_stock %}
+    <form method="post" action="{% url 'cart_add' p.pk %}" class="buy">
+      {% csrf_token %}
+      <input type="number" name="quantity" value="1" min="1" max="{{ p.stock }}" class="input qty">
+      <button class="btn btn-gold">Ajouter au panier</button>
+    </form>
+    {% endif %}
+    <a href="{{ wa_url }}" target="_blank" rel="noopener" class="btn btn-wa">Commander via WhatsApp</a>
+
+    {% if p.description %}<div class="desc">{{ p.description|linebreaks }}</div>{% endif %}
+  </div>
+</section>
+
+{% if related %}
+<section class="section container">
+  <h2 class="section-title">Vous aimerez aussi</h2>
+  <div class="grid">{% for p in related %}{% include "partials/product_card.html" %}{% endfor %}</div>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+  document.querySelectorAll('.g-thumb').forEach(b => b.onclick = () => {
+    const m = document.getElementById('mainImg'); if (!m) return;
+    m.src = b.dataset.src; document.getElementById('mainCap').textContent = b.dataset.cap;
+    document.querySelectorAll('.g-thumb').forEach(x => x.classList.toggle('on', x === b));
+  });
+</script>
+{% endblock %}

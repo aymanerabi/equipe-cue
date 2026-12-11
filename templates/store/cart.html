@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Panier — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="section container narrow">
+  <h1 class="section-title">Mon panier</h1>
+  {% if items %}
+    {% for i in items %}
+    <div class="cart-row">
+      <a href="{% url 'product_detail' i.product.slug %}" class="thumb">
+        {% if i.product.image %}<img src="{{ i.product.image.url }}" alt="">{% else %}<div class="ph">ÉC</div>{% endif %}
+      </a>
+      <div class="cart-info">
+        <strong>{{ i.product.name }}</strong>
+        <span class="muted">{{ i.product.price|floatformat:"2g" }} dh</span>
+        <div class="cart-actions">
+          <form method="post" action="{% url 'cart_update' i.product.pk %}">{% csrf_token %}
+            <input type="number" name="quantity" value="{{ i.quantity }}" min="0" max="{{ i.product.stock }}" class="input qty" onchange="this.form.submit()">
+          </form>
+          <form method="post" action="{% url 'cart_remove' i.product.pk %}">{% csrf_token %}<button class="linkbtn danger">Retirer</button></form>
+        </div>
+      </div>
+      <strong class="cart-sub">{{ i.subtotal|floatformat:"2g" }} dh</strong>
+    </div>
+    {% endfor %}
+    <div class="cart-total"><span>Total</span><strong>{{ total|floatformat:"2g" }} dh</strong></div>
+    <a href="{% url 'checkout' %}" class="btn btn-gold block">Passer la commande</a>
+    {% if not user.is_authenticated %}<p class="center muted small">Vous devrez vous connecter ou créer un compte.</p>{% endif %}
+  {% else %}
+    <p class="center muted">Votre panier est vide.</p>
+    <div class="center"><a href="{% url 'product_list' %}" class="btn btn-outline">Voir les produits</a></div>
+  {% endif %}
+</section>
+{% endblock %}

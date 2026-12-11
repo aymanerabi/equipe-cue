@@ -1,0 +1,22 @@
+{% extends "dashboard/layout.html" %}
+{% block dash %}
+<div class="chips">
+  <a href="?" class="chip {% if not status %}active{% endif %}">Toutes</a>
+  {% for v, l in choices %}<a href="?statut={{ v }}" class="chip {% if status == v %}active{% endif %}">{{ l }}</a>{% endfor %}
+</div>
+<div class="table-wrap">
+<table class="table">
+  <thead><tr><th>#</th><th>Client</th><th>Téléphone</th><th>Ville</th><th>Total</th><th>Statut</th><th>Date</th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+    <tr onclick="location.href='{% url 'dash_order_detail' o.pk %}'" class="clickable">
+      <td>{{ o.pk }}</td><td>{{ o.full_name }}</td><td>{{ o.phone }}</td><td>{{ o.city }}</td>
+      <td>{{ o.total|floatformat:"2g" }} dh</td>
+      <td><span class="status s-{{ o.status }}">{{ o.get_status_display }}</span></td>
+      <td>{{ o.created_at|date:"d/m/Y H:i" }}</td>
+    </tr>
+  {% empty %}<tr><td colspan="7" class="center muted">Aucune commande.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}
