@@ -3,6 +3,7 @@ from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.contrib.auth.models import User
 
 from .models import Brand, Category, Order, Product
+from .phone import normalize_phone
 
 
 class StyledMixin:
@@ -16,24 +17,55 @@ class StyledMixin:
 
 
 class RegisterForm(StyledMixin, UserCreationForm):
+    """Inscription avec le numéro de téléphone (il sert d'identifiant)."""
     first_name = forms.CharField(label="Prénom", max_length=150)
     last_name = forms.CharField(label="Nom", max_length=150)
-    email = forms.EmailField(label="Email")
+    phone = forms.CharField(label="Téléphone", max_length=20,
+                            widget=forms.TextInput(attrs={"inputmode": "tel", "placeholder": "06... ou 07...",
+                                                          "autocomplete": "tel"}))
+    email = forms.EmailField(label="Email (optionnel)", required=False)
 
     class Meta(UserCreationForm.Meta):
         model = User
-        fields = ("username", "first_name", "last_name", "email")
-        labels = {"username": "Nom d'utilisateur"}
+        fields = ("first_name", "last_name", "phone", "email")
+
+    def clean_phone(self):
+        phone = normalize_phone(self.cleaned_data["phone"])
+        if not phone:
+            raise forms.ValidationError("Numéro marocain invalide (ex : 0612345678).")
+        if User.objects.filter(username=phone).exists():
+            raise forms.ValidationError("Un compte existe déjà avec ce numéro. Connectez-vous.")
+        return phone
 
     def clean_email(self):
-        email = self.cleaned_data["email"].lower()
-        if User.objects.filter(email__iexact=email).exists():
+        email = (self.cleaned_data.get("email") or "").lower()
+        if email and User.objects.filter(email__iexact=email).exists():
             raise forms.ValidationError("Un compte existe déjà avec cet email.")
         return email
 
+    def save(self, commit=True):
+        user = super().save(commit=False)
+        user.username = self.cleaned_data["phone"]
+        if commit:
+            user.save()
+        return user
+
 
 class LoginForm(StyledMixin, AuthenticationForm):
-    pass
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["username"].label = "Téléphone"
+        self.fields["username"].widget.attrs.update(
+            {"placeholder": "06... ou 07...", "inputmode": "tel", "autocomplete": "tel"})
+        self.fields["password"].label = "Mot de passe"
+        self.error_messages["invalid_login"] = "Téléphone ou mot de passe incorrect."
+
+
+class TrackForm(StyledMixin, forms.Form):
+    order = forms.IntegerField(label="Numéro de commande", min_value=1,
+                               widget=forms.NumberInput(attrs={"placeholder": "Ex : 12", "inputmode": "numeric"}))
+    phone = forms.CharField(label="Téléphone utilisé pour la commande", max_length=20,
+                            widget=forms.TextInput(attrs={"placeholder": "06... ou 07...", "inputmode": "tel"}))
 
 
 class AdminLoginForm(LoginForm):

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Suivi de commande — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="section container narrow">
+  <span class="eyebrow">Suivi</span>
+  <h1 class="section-title">Où en est ma commande ?</h1>
+
+  {% if order %}
+  <div class="panel">
+    <div class="line"><h3>Commande #{{ order.pk }}</h3><span class="status s-{{ order.status }}">{{ order.get_status_display }}</span></div>
+    <p class="muted small">Passée le {{ order.created_at|date:"d/m/Y à H:i" }} · {{ order.city }}</p>
+    {% if order.status == "cancelled" %}
+      <ul class="timeline"><li class="done">Commande reçue</li><li class="cancel">Commande annulée</li></ul>
+    {% else %}
+      <ul class="timeline">{% for s in steps %}<li class="{% if s.done %}done{% endif %}">{{ s.label }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% for it in order.items.all %}<div class="line"><span>{{ it.quantity }} × {{ it.product_name }}</span><span>{{ it.subtotal|floatformat:"2g" }} DH</span></div>{% endfor %}
+    <div class="line total"><span>Total</span><strong>{{ order.total|floatformat:"2g" }} DH</strong></div>
+    <a class="btn btn-wa" href="https://wa.me/{{ WHATSAPP_NUMBER }}?text=Bonjour%2C%20je%20souhaite%20des%20nouvelles%20de%20ma%20commande%20%23{{ order.pk }}" target="_blank" rel="noopener">Une question ? WhatsApp</a>
+  </div>
+  <p class="center"><a class="see-all" href="{% url 'track_order' %}">Suivre une autre commande</a></p>
+  {% else %}
+  <form method="get" class="panel form">
+    <p class="muted" style="margin-bottom:16px">Entrez le numéro reçu après votre commande et votre téléphone.</p>
+    {% include "partials/form_fields.html" %}
+    <button class="btn btn-gold block">Suivre ma commande</button>
+  </form>
+  {% if recent %}
+  <div class="panel">
+    <h3>Mes dernières commandes</h3>
+    {% for o in recent %}<a class="line" href="?order={{ o.pk }}&phone={{ o.phone|urlencode }}"><span>#{{ o.pk }} · {{ o.created_at|date:"d/m/Y" }}</span><span class="status s-{{ o.status }}">{{ o.get_status_display }}</span></a>{% endfor %}
+  </div>
+  {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

@@ -13,7 +13,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from .cart import Cart
-from .forms import CheckoutForm, RegisterForm
+from .forms import CheckoutForm, RegisterForm, TrackForm
+from .phone import normalize_phone
 from .models import GAME_CHOICES, Brand, Category, Order, OrderItem, Product
 
 GAMES = [g for g in GAME_CHOICES if g[0] != "all"]
@@ -38,8 +39,10 @@ def _active():
 def home(request):
     products = _active()
     with_photo = products.exclude(image="")
-    featured = (list(with_photo.filter(is_featured=True)[:10])
-                or list(with_photo[:10]) or list(products[:10]))
+    featured = list(with_photo.filter(is_featured=True)[:8])
+    if len(featured) < 8:  # compléter avec d'autres articles qui ont une photo
+        featured += list(with_photo.exclude(pk__in=[p.pk for p in featured])[:8 - len(featured)])
+    featured = featured or list(products[:8])
     # Couverture de chaque catégorie : son image, sinon la photo d'un de ses articles
     categories = list(Category.objects.all())
     for c in categories:
@@ -148,7 +151,7 @@ def register(request):
 
 @login_required
 def after_login(request):
-    return redirect("dash_home" if request.user.is_staff else "home")
+    return redirect("dash_home" if request.user.is_staff else "account")
 
 
 # ---------- Panier ----------
@@ -190,7 +193,8 @@ def checkout(request):
         messages.info(request, "Votre panier est vide.")
         return redirect("product_list")
 
-    initial = {"full_name": request.user.get_full_name()}
+    initial = {"full_name": request.user.get_full_name(),
+               "phone": normalize_phone(request.user.username)}
     form = CheckoutForm(request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():
         with transaction.atomic():
@@ -223,3 +227,34 @@ def order_success(request, pk):
 def my_orders(request):
     orders = request.user.orders.prefetch_related("items")
     return render(request, "store/my_orders.html", {"orders": orders})
+
+
+# ---------- Suivi de commande ----------
+TRACK_STEPS = [("pending", "Commande reçue"), ("confirmed", "Confirmée"),
+               ("shipped", "Expédiée"), ("delivered", "Livrée")]
+
+
+def track_order(request):
+    form = TrackForm(request.GET or None)
+    order = steps = None
+    if request.GET and form.is_valid():
+        o = Order.objects.prefetch_related("items").filter(pk=form.cleaned_data["order"]).first()
+        if o and normalize_phone(o.phone) == normalize_phone(form.cleaned_data["phone"]):
+            order = o
+            keys = [k for k, _ in TRACK_STEPS]
+            reached = keys.index(o.status) if o.status in keys else -1
+            steps = [{"label": lbl, "done": i <= reached} for i, (k, lbl) in enumerate(TRACK_STEPS)]
+        else:
+            form.add_error(None, "Aucune commande trouvée avec ce numéro et ce téléphone.")
+    recent = request.user.orders.all()[:5] if request.user.is_authenticated else []
+    return render(request, "store/track.html", {"form": form, "order": order, "steps": steps, "recent": recent})
+
+
+@login_required
+def account(request):
+    if request.user.is_staff:
+        return redirect("dash_home")
+    return render(request, "accounts/account.html", {
+        "phone": normalize_phone(request.user.username),
+        "orders_count": request.user.orders.count(),
+    })

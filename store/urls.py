@@ -18,6 +18,8 @@ urlpatterns = [
     path("commande/", views.checkout, name="checkout"),
     path("commande/<int:pk>/confirmation/", views.order_success, name="order_success"),
     path("mes-commandes/", views.my_orders, name="my_orders"),
+    path("suivi/", views.track_order, name="track_order"),
+    path("compte/", views.account, name="account"),
 
     # Comptes
     path("compte/inscription/", views.register, name="register"),

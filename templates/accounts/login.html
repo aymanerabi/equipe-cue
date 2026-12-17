@@ -1,14 +1,25 @@
 {% extends "base.html" %}
-{% block title %}Connexion — {{ SITE_NAME }}{% endblock %}
+{% block title %}Mon compte — {{ SITE_NAME }}{% endblock %}
 {% block content %}
 <section class="section container auth">
-  <h1 class="section-title">Connexion</h1>
+  <span class="eyebrow">Espace client</span>
+  <h1 class="section-title">Mon compte</h1>
   <form method="post" class="panel form">
     {% csrf_token %}
+    <h2>Déjà client</h2>
+    <p class="muted" style="margin-bottom:18px">Connectez-vous avec votre téléphone et votre mot de passe.</p>
     {% include "partials/form_fields.html" %}
     <input type="hidden" name="next" value="{{ next }}">
-    <button class="btn btn-gold block">Se connecter</button>
-    <p class="center small">Pas encore de compte ? <a href="{% url 'register' %}" class="gold">Créer un compte</a></p>
+    <button class="btn btn-gold block">Me connecter</button>
+    <details class="forgot">
+      <summary>Mot de passe oublié ?</summary>
+      <p class="muted">Contactez le magasin sur WhatsApp au <a class="gold" href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" rel="noopener">{{ WHATSAPP_DISPLAY }}</a> : nous réinitialisons votre accès.</p>
+    </details>
   </form>
+  <div class="panel">
+    <h2>Nouveau client</h2>
+    <p class="muted" style="margin-bottom:14px">Créez votre compte en 30 secondes pour commander et suivre vos colis.</p>
+    <a class="btn btn-outline block" href="{% url 'register' %}">Créer un compte</a>
+  </div>
 </section>
 {% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Mon compte — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="section container auth">
+  <span class="eyebrow">Espace client</span>
+  <h1 class="section-title">Bonjour {{ user.first_name|default:"" }}</h1>
+  <div class="panel">
+    <div class="line"><span class="muted">Nom</span><strong>{{ user.get_full_name|default:"—" }}</strong></div>
+    <div class="line"><span class="muted">Téléphone</span><strong>{{ phone|default:user.username }}</strong></div>
+    {% if user.email %}<div class="line"><span class="muted">Email</span><strong>{{ user.email }}</strong></div>{% endif %}
+    <div class="line"><span class="muted">Commandes</span><strong>{{ orders_count }}</strong></div>
+  </div>
+  <a class="btn btn-gold block" href="{% url 'my_orders' %}">Mes commandes</a>
+  <a class="btn btn-outline block" href="{% url 'track_order' %}">Suivre une commande</a>
+  <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-outline block">Déconnexion</button></form>
+</section>
+{% endblock %}

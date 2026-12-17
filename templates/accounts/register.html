@@ -2,12 +2,13 @@
 {% block title %}Créer un compte — {{ SITE_NAME }}{% endblock %}
 {% block content %}
 <section class="section container auth">
+  <span class="eyebrow">Espace client</span>
   <h1 class="section-title">Créer un compte</h1>
   <form method="post" class="panel form">
     {% csrf_token %}
     {% include "partials/form_fields.html" %}
     <button class="btn btn-gold block">Créer mon compte</button>
-    <p class="center small">Déjà inscrit ? <a href="{% url 'login' %}" class="gold">Se connecter</a></p>
+    <p class="center small" style="margin-top:14px">Déjà client ? <a href="{% url 'login' %}" class="gold">Me connecter</a></p>
   </form>
 </section>
 {% endblock %}

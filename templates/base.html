@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#1f9d64">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
@@ -16,29 +18,28 @@
   </div>
 
   <header class="header">
-    <button class="icon-btn" id="menuBtn" aria-label="Menu">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
-    </button>
     <a href="{% url 'home' %}" class="brand">{% include "partials/logo.html" %}<span>{{ SITE_NAME }}</span></a>
     <nav class="nav-desktop">
+      <a href="{% url 'home' %}">Accueil</a>
       <a href="{% url 'product_list' %}">Produits</a>
-      {% for c in nav_categories|slice:":4" %}<a href="{% url 'product_list' %}?categorie={{ c.slug }}">{{ c.name }}</a>{% endfor %}
+      <a href="{% url 'track_order' %}">Suivi</a>
+      <a href="{% url 'my_orders' %}">Commandes</a>
     </nav>
     <div class="header-actions">
       <button class="icon-btn" id="searchToggle" aria-label="Rechercher" aria-controls="search" aria-expanded="false">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
-      <a href="{% url 'cart_detail' %}" class="icon-btn cart-btn" aria-label="Panier">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <button class="icon-btn theme-btn" id="themeToggle" aria-label="Mode clair / sombre">
+        <svg class="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a href="{% url 'cart_detail' %}" class="icon-btn desk-only" aria-label="Panier">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/></svg>
         {% if cart_count %}<span class="badge">{{ cart_count }}</span>{% endif %}
       </a>
-      {% if user.is_authenticated %}
-        <a href="{% if user.is_staff %}{% url 'dash_home' %}{% else %}{% url 'my_orders' %}{% endif %}" class="icon-btn" aria-label="Mon compte">
-      {% else %}
-        <a href="{% url 'login' %}" class="icon-btn" aria-label="Connexion">
-      {% endif %}
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
-      </a>
+      <button class="icon-btn" id="menuBtn" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </header>
 
@@ -49,6 +50,7 @@
     <div class="drawer-head">{% include "partials/logo.html" %}<strong>{{ SITE_NAME }}</strong></div>
     <a href="{% url 'home' %}">Accueil</a>
     <a href="{% url 'product_list' %}">Tous les produits</a>
+    <a href="{% url 'track_order' %}">Suivi de commande</a>
     {% for c in nav_categories %}<a class="sub" href="{% url 'product_list' %}?categorie={{ c.slug }}">{{ c.name }}</a>{% endfor %}
     <hr>
     {% if user.is_authenticated %}
@@ -69,6 +71,22 @@
   {% endif %}
 
   <main>{% block content %}{% endblock %}</main>
+
+  {% with n=request.resolver_match.url_name %}
+  <nav class="bottom-nav" aria-label="Navigation principale">
+    <a href="{% url 'home' %}" class="{% if n == 'home' %}on{% endif %}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+    <a href="{% url 'track_order' %}" class="{% if n == 'track_order' %}on{% endif %}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Suivi</a>
+    <a href="{% url 'my_orders' %}" class="{% if n == 'my_orders' %}on{% endif %}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>Commandes</a>
+    <a href="{% url 'cart_detail' %}" class="{% if n == 'cart_detail' or n == 'checkout' %}on{% endif %}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/></svg>
+      {% if cart_count %}<span class="badge">{{ cart_count }}</span>{% endif %}Panier</a>
+    <a href="{% if user.is_staff %}{% url 'dash_home' %}{% elif user.is_authenticated %}{% url 'account' %}{% else %}{% url 'login' %}{% endif %}" class="{% if n == 'login' or n == 'register' or n == 'account' %}on{% endif %}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Compte</a>
+  </nav>
+  {% endwith %}
 
   <footer class="footer">
     <div class="container footer-grid">
@@ -95,6 +113,10 @@
   <script>
     const setHH = () => document.documentElement.style.setProperty('--hh', document.querySelector('.header').offsetHeight + 'px');
     setHH(); addEventListener('resize', setHH);
+    document.getElementById('themeToggle').onclick = () => {
+      const r = document.documentElement, t = r.dataset.theme === 'dark' ? 'light' : 'dark';
+      r.dataset.theme = t; try { localStorage.setItem('theme', t); } catch (e) {}
+    };
     const d = document.getElementById('drawer'), o = document.getElementById('overlay');
     const toggle = (s) => { d.classList.toggle('open', s); o.classList.toggle('open', s); };
     document.getElementById('menuBtn').onclick = () => toggle(true);
