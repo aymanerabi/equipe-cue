@@ -107,7 +107,7 @@ LOGIN_REDIRECT_URL = "after_login"
 LOGOUT_REDIRECT_URL = "home"
 
 # --- Paramètres de la boutique (à adapter) ---
-SITE_NAME = "ÉQUIPE CUE"
+SITE_NAME = "STORE CUE MAROC"
 SITE_TAGLINE = "Votre spécialiste en équipement de billard de qualité professionnelle."
 WHATSAPP_NUMBER = os.environ.get("WHATSAPP_NUMBER", "212600000000")  # format international sans +
 WHATSAPP_DISPLAY = os.environ.get("WHATSAPP_DISPLAY", "+212 600 000 000")

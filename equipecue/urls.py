@@ -3,7 +3,7 @@ from django.contrib import admin
 from django.urls import include, path, re_path
 from django.views.static import serve
 
-admin.site.site_header = "ÉQUIPE CUE — Administration"
+admin.site.site_header = "STORE CUE MAROC — Administration"
 
 urlpatterns = [
     path("django-admin/", admin.site.urls),

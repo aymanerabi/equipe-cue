@@ -24,7 +24,7 @@
     } else {
       box.innerHTML = data.results.map(r => `
         <a class="sr-item" role="option" href="${esc(r.url)}">
-          ${r.image ? `<img src="${esc(r.image)}" alt="">` : '<span class="sr-ph">ÉC</span>'}
+          ${r.image ? `<img src="${esc(r.image)}" alt="">` : '<span class="sr-ph">SC</span>'}
           <span class="sr-txt"><strong>${esc(r.name)}</strong><small>${esc(r.category)}</small></span>
           <span class="sr-price">${esc(r.price)}</span>
         </a>`).join('') +

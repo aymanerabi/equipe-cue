@@ -7,7 +7,7 @@
     {% for i in items %}
     <div class="cart-row">
       <a href="{% url 'product_detail' i.product.slug %}" class="thumb">
-        {% if i.product.image %}<img src="{{ i.product.image.url }}" alt="">{% else %}<div class="ph">ÉC</div>{% endif %}
+        {% if i.product.image %}<img src="{{ i.product.image.url }}" alt="">{% else %}<div class="ph">SC</div>{% endif %}
       </a>
       <div class="cart-info">
         <strong>{{ i.product.name }}</strong>

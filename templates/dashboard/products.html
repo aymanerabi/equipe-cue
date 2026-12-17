@@ -10,7 +10,7 @@
   <tbody>
   {% for p in products %}
   <tr>
-    <td class="t-thumb">{% if p.image %}<img src="{{ p.image.url }}" alt="">{% else %}<div class="ph">ÉC</div>{% endif %}</td>
+    <td class="t-thumb">{% if p.image %}<img src="{{ p.image.url }}" alt="">{% else %}<div class="ph">SC</div>{% endif %}</td>
     <td><strong>{{ p.name }}</strong>{% if p.is_featured %} <span class="pill">★ Accueil</span>{% endif %}<br><small class="muted">{{ p.get_game_display }}{% if p.brand %} · {{ p.brand }}{% endif %}{% if p.n_imgs %} · {{ p.n_imgs|add:1 }} images{% endif %}</small></td>
     <td>{{ p.category|default:"—" }}</td>
     <td>{{ p.price|floatformat:"2g" }} dh</td>
