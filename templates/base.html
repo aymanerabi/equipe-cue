@@ -12,10 +12,6 @@
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-  <div class="topbar">
-    Commandes et conseils via WhatsApp<br>
-    <a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" rel="noopener">{{ WHATSAPP_DISPLAY }}</a>
-  </div>
 
   <header class="header">
     <a href="{% url 'home' %}" class="brand">{% include "partials/logo.html" %}<span>{{ SITE_NAME }}</span></a>
